@@ -18,16 +18,24 @@
           <h3 class="class-title">{{ artClass.title }}</h3>
           <p class="class-description">{{ artClass.description }}</p>
           
-          <div class="class-schedule">
-            <div class="schedule-day">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
-              </svg>
-              <span>{{ artClass.days }}</span>
+          <div class="class-schedule" *ngIf="artClass.schedules?.length">
+            <div class="schedule-group" *ngFor="let schedule of artClass.schedules">
+              <div class="schedule-day">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                </svg>
+                <span>{{ schedule.label }}</span>
+              </div>
+              <div class="schedule-times">
+                <span *ngFor="let time of schedule.times" class="time-slot">{{ time }}</span>
+              </div>
             </div>
-            <div class="schedule-times">
-              <span *ngFor="let time of artClass.times" class="time-slot">{{ time }}</span>
-            </div>
+          </div>
+
+          <div class="class-cta-wrapper" *ngIf="artClass.ctaLink && artClass.ctaText">
+            <a [routerLink]="artClass.ctaLink" class="class-cta-btn">
+              {{ artClass.ctaText }}
+            </a>
           </div>
         </div>
       </div>

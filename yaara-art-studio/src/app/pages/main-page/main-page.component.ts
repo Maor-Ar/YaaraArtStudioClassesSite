@@ -35,7 +35,6 @@ import { CoursePromoBannerComponent } from '../../components/course-promo-banner
 })
 export class MainPageComponent implements OnInit {
   showWhatsAppButton = true;
-  isWhatsAppExpanded = false;
   viewMode: 'adult' | 'child' | 'both' = 'both';
 
   constructor(private route: ActivatedRoute) {}
@@ -50,27 +49,5 @@ export class MainPageComponent implements OnInit {
         this.viewMode = 'both';
       }
     });
-  }
-
-  toggleWhatsAppOptions(): void {
-    // If view mode is set, navigate directly instead of showing options
-    if (this.viewMode === 'adult') {
-      window.open('https://wa.me/972554650037', '_blank', 'noopener,noreferrer');
-      return;
-    } else if (this.viewMode === 'child') {
-      window.open('https://wa.me/972549539515', '_blank', 'noopener,noreferrer');
-      return;
-    }
-    // Default behavior: show options
-    this.isWhatsAppExpanded = !this.isWhatsAppExpanded;
-  }
-
-  getWhatsAppUrl(): string {
-    if (this.viewMode === 'adult') {
-      return 'https://wa.me/972554650037';
-    } else if (this.viewMode === 'child') {
-      return 'https://wa.me/972549539515';
-    }
-    return '';
   }
 }
